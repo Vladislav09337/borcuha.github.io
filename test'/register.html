@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - BORCUKHA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/logo.png">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2c3e50',
+                        secondary: '#e74c3c',
+                        accent: '#3498db',
+                        success: '#27ae60',
+                        warning: '#f39c12',
+                        danger: '#c0392b',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen flex flex-col transition-colors duration-300">
+    <header class="bg-primary text-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <nav class="flex items-center justify-between py-5">
+                <a href="index.html" class="flex items-center gap-3 text-white no-underline hover:opacity-90 transition">
+                    <div class="flex items-center">
+                        <img src="https://img.freepik.com/free-vector/sport-logo-branding-identity-corporate-vector-logo-design_460848-18672.jpg?semt=ais_hybrid&w=740&q=80" alt="BORCUKHA Logo" class="w-10 h-10 object-contain">
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading text-2xl font-bold leading-none">BORCUKHA</span>
+                        <span class="text-xs opacity-80">Регистрация</span>
+                    </div>
+                </a>
+                
+                <div class="flex items-center gap-4">
+                    <button id="themeToggle" class="relative w-14 h-7 bg-transparent border-none cursor-pointer p-0" aria-label="Сменить тему">
+                        <i class="fas fa-sun absolute top-1/2 -translate-y-1/2 left-2 text-sm text-white transition z-10"></i>
+                        <i class="fas fa-moon absolute top-1/2 -translate-y-1/2 right-2 text-sm text-white opacity-50 transition z-10"></i>
+                        <div class="absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full transition-all duration-300" id="themeToggleCircle"></div>
+                    </button>
+                    
+                    <a href="index.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-transparent text-white border-2 border-gray-200/30 rounded-lg transition hover:border-secondary hover:text-white">
+                        <i class="fas fa-arrow-left"></i> На главную
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 flex items-center py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto w-full">
+                <div class="text-center mb-10">
+                    <h1 class="font-heading text-4xl mb-2 flex items-center justify-center gap-4">
+                        <i class="fas fa-user-plus"></i> Регистрация клиента
+                    </h1>
+                    <p class="text-gray-500 dark:text-gray-400 text-lg">Заполните форму для создания аккаунта</p>
+                </div>
+                
+                <form id="registerForm" class="bg-white dark:bg-gray-800 rounded-lg p-10 shadow-lg border border-gray-200 dark:border-gray-700">
+
+                    <fieldset class="border border-gray-200 dark:border-gray-700 rounded-lg p-6 mb-8">
+                        <legend class="font-heading text-xl font-semibold px-2 text-primary dark:text-white flex items-center gap-2">
+                            <i class="fas fa-id-card"></i> Личные данные
+                        </legend>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label for="firstName" class="block mb-2 font-medium">Имя *</label>
+                                <input type="text" id="firstName" required placeholder="Иван" 
+                                       class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20">
+                            </div>
+                            <div>
+                                <label for="lastName" class="block mb-2 font-medium">Фамилия *</label>
+                                <input type="text" id="lastName" required placeholder="Петров" 
+                                       class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20">
+                            </div>
+                        </div>
+                        
+                        <div class="mt-5">
+                            <label for="birthDate" class="block mb-2 font-medium">Дата рождения</label>
+                            <input type="date" id="birthDate" 
+                                   class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20">
+                        </div>
+                    </fieldset>
+                    
+                    <fieldset class="border border-gray-200 dark:border-gray-700 rounded-lg p-6 mb-8">
+                        <legend class="font-heading text-xl font-semibold px-2 text-primary dark:text-white flex items-center gap-2">
+                            <i class="fas fa-address-book"></i> Контактная информация
+                        </legend>
+                        
+                        <div class="mb-5">
+                            <label for="email" class="block mb-2 font-medium">Email *</label>
+                            <input type="email" id="email" required placeholder="ivan@example.com" 
+                                   class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20">
+                        </div>
+                        
+                        <div class="mb-5">
+                            <label for="phone" class="block mb-2 font-medium">Телефон *</label>
+                            <input type="tel" id="phone" required placeholder="+7 (999) 123-45-67" 
+                                   class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20">
+                        </div>
+                        
+                        <div>
+                            <label for="address" class="block mb-2 font-medium">Адрес</label>
+                            <input type="text" id="address" placeholder="Город, улица, дом" 
+                                   class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20">
+                        </div>
+                    </fieldset>
+                    
+                    <fieldset class="border border-gray-200 dark:border-gray-700 rounded-lg p-6 mb-8">
+                        <legend class="font-heading text-xl font-semibold px-2 text-primary dark:text-white flex items-center gap-2">
+                            <i class="fas fa-lock"></i> Безопасность
+                        </legend>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label for="password" class="block mb-2 font-medium">Пароль *</label>
+                                <input type="password" id="password" required 
+                                       class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20">
+                                <div class="text-sm text-gray-500 dark:text-gray-400 mt-1">Минимум 8 символов</div>
+                            </div>
+                            <div>
+                                <label for="confirmPassword" class="block mb-2 font-medium">Подтверждение пароля *</label>
+                                <input type="password" id="confirmPassword" required 
+                                       class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20">
+                                <div class="text-sm text-gray-500 dark:text-gray-400 mt-1">Повторите пароль</div>
+                            </div>
+                        </div>
+                    </fieldset>
+                    
+                    <fieldset class="border border-gray-200 dark:border-gray-700 rounded-lg p-6 mb-8">
+                        <legend class="font-heading text-xl font-semibold px-2 text-primary dark:text-white flex items-center gap-2">
+                            <i class="fas fa-file-alt"></i> Документы
+                        </legend>
+                        
+                        <div class="mb-5">
+                            <label for="docType" class="block mb-2 font-medium">Тип документа</label>
+                            <select id="docType" 
+                                    class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20">
+                                <option value="passport">Паспорт РФ</option>
+                                <option value="driver">Водительское удостоверение</option>
+                                <option value="other">Иной документ</option>
+                            </select>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label for="docNumber" class="block mb-2 font-medium">Номер документа</label>
+                                <input type="text" id="docNumber" placeholder="Серия и номер" 
+                                       class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20">
+                            </div>
+                            <div>
+                                <label for="docIssued" class="block mb-2 font-medium">Кем выдан</label>
+                                <input type="text" id="docIssued" placeholder="Кем выдан документ" 
+                                       class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20">
+                            </div>
+                        </div>
+                    </fieldset>
+                    <div class="mb-8">
+                        <div class="flex items-start gap-2 mb-4">
+                            <input type="checkbox" id="agreement" required class="mt-1 w-4 h-4">
+                            <label for="agreement" class="text-sm leading-relaxed">
+                                Я соглашаюсь с <a href="#" class="text-accent no-underline hover:underline">условиями обработки персональных данных</a> *
+                            </label>
+                        </div>
+                        
+                        <div class="flex items-start gap-2">
+                            <input type="checkbox" id="newsletter" class="mt-1 w-4 h-4">
+                            <label for="newsletter" class="text-sm leading-relaxed">
+                                Хочу получать информацию о скидках и акциях
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Кнопки отправки -->
+                    <div class="flex flex-col md:flex-row justify-between gap-4 mb-5">
+                        <button type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent text-gray-800 dark:text-gray-100 border-2 border-gray-200 dark:border-gray-700 rounded-lg transition hover:border-secondary" onclick="window.location.href='index.html'">
+                            <i class="fas fa-times"></i> Отмена
+                        </button>
+                        <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 bg-secondary text-white rounded-lg transition hover:bg-danger">
+                            <i class="fas fa-user-plus"></i> Зарегистрироваться
+                        </button>
+                    </div>
+                    
+                    <div class="text-center pt-5 border-t border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400">
+                        <p>Уже есть аккаунт? <a href="login.html" class="text-accent no-underline font-medium hover:underline">Войти в систему</a></p>
+                        <p class="mt-2 text-sm">* - обязательные поля</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ФУТЕР -->
+    <footer class="bg-primary text-white py-5">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p class="mb-2 opacity-70 text-sm">&copy; 2023 BORCUKHA. Все права защищены.</p>
+                <p id="themeInfo" class="opacity-70 text-sm">Тема: <span id="currentTheme">Светлая</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Пароли не совпадают!');
+                return;
+            }
+            
+            if (password.length < 8) {
+                alert('Пароль должен содержать минимум 8 символов!');
+                return;
+            }
+            
+            const userData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value || '',
+                role: 'Клиент',
+                avatar: document.getElementById('firstName').value.charAt(0).toUpperCase()
+            };
+            
+            localStorage.setItem('currentUser', JSON.stringify(userData));
+            alert('Регистрация успешна! Добро пожаловать в BORCUKHA!');
+            window.location.href = 'index.html';
+        });
+        
+        const birthDateInput = document.getElementById('birthDate');
+        if (birthDateInput) {
+            const today = new Date();
+            const minDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+            birthDateInput.max = minDate.toISOString().split('T')[0];
+        }
+    </script>
+</body>
+</html>

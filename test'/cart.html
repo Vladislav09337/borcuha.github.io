@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина - BORCUKHA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://img.freepik.com/free-vector/sport-logo-branding-identity-corporate-vector-logo-design_460848-18672.jpg?semt=ais_hybrid&w=740&q=80">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2c3e50',
+                        secondary: '#e74c3c',
+                        accent: '#3498db',
+                        success: '#27ae60',
+                        warning: '#f39c12',
+                        danger: '#c0392b',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen flex flex-col transition-colors duration-300">
+    <header class="bg-primary text-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <nav class="flex items-center justify-between py-5">
+                <a href="index.html" class="flex items-center gap-3 text-white no-underline hover:opacity-90 transition">
+                    <div class="flex items-center">
+                        <img src="https://img.freepik.com/free-vector/sport-logo-branding-identity-corporate-vector-logo-design_460848-18672.jpg?semt=ais_hybrid&w=740&q=80" alt="BORCUKHA Logo" class="w-10 h-10 object-contain">
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading text-2xl font-bold leading-none">BORCUKHA</span>
+                        <span class="text-xs opacity-80">Корзина покупок</span>
+                    </div>
+                </a>
+                
+                <div class="flex items-center gap-4">
+                    <button id="themeToggle" class="relative w-14 h-7 bg-transparent border-none cursor-pointer p-0" aria-label="Сменить тему">
+                        <i class="fas fa-sun absolute top-1/2 -translate-y-1/2 left-2 text-sm text-white transition z-10"></i>
+                        <i class="fas fa-moon absolute top-1/2 -translate-y-1/2 right-2 text-sm text-white opacity-50 transition z-10"></i>
+                        <div class="absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full transition-all duration-300" id="themeToggleCircle"></div>
+                    </button>
+                    
+                    <a href="index.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-transparent text-white border-2 border-gray-200/30 rounded-lg transition hover:border-secondary hover:text-white">
+                        <i class="fas fa-arrow-left"></i> Продолжить покупки
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 py-16">
+        <div class="container mx-auto px-4">
+            <h1 class="font-heading text-4xl mb-10 flex items-center gap-4">
+                <i class="fas fa-shopping-cart"></i> Ваша корзина
+            </h1>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+                <div class="lg:col-span-2">
+                    <div id="cartItems" class="bg-white dark:bg-gray-800 rounded-lg p-8 shadow-lg border border-gray-200 dark:border-gray-700">
+                        <div id="emptyCart" class="text-center py-16">
+                            <i class="fas fa-shopping-cart text-6xl text-gray-400 mb-5"></i>
+                            <h3 class="font-heading text-2xl mb-2">Корзина пуста</h3>
+                            <p class="text-gray-500 dark:text-gray-400 mb-8">Добавьте товары из каталога</p>
+                            <a href="index.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-secondary text-white rounded-lg font-medium transition hover:bg-danger">
+                                <i class="fas fa-shopping-bag"></i> Перейти к покупкам
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="bg-white dark:bg-gray-800 rounded-lg p-8 shadow-lg border border-gray-200 dark:border-gray-700 sticky top-24">
+                        <h3 class="font-heading text-2xl mb-6 flex items-center gap-2">
+                            <i class="fas fa-receipt"></i> Итоги заказа
+                        </h3>
+                        
+                        <div class="flex justify-between items-center mb-4">
+                            <span>Товары:</span>
+                            <span id="subtotal">0 ₽</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span>Доставка:</span>
+                            <span id="shipping">500 ₽</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span>Скидка:</span>
+                            <span id="discount">0 ₽</span>
+                        </div>
+                        
+                        <div class="h-px bg-gray-200 dark:bg-gray-700 my-5"></div>
+                        
+                        <div class="flex justify-between items-center text-2xl py-4 border-t-2 border-gray-200 dark:border-gray-700">
+                            <strong>Итого:</strong>
+                            <strong id="total">500 ₽</strong>
+                        </div>
+                        
+                        <div class="flex gap-2 my-5">
+                            <input type="text" id="promoInput" placeholder="Промокод" 
+                                   class="flex-1 px-2 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+                            <button id="applyPromo" class="px-4 py-2 bg-transparent text-gray-800 dark:text-gray-100 border-2 border-gray-200 dark:border-gray-700 rounded-lg transition hover:border-accent hover:text-accent">Применить</button>
+                        </div>
+                        
+                        <button id="checkoutBtn" class="w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-secondary text-white rounded-lg text-lg font-medium transition hover:bg-danger my-6">
+                            <i class="fas fa-credit-card"></i> Оформить заказ
+                        </button>
+                        
+                        <p class="text-sm text-gray-500 dark:text-gray-400 text-center flex items-center justify-center gap-2">
+                            <i class="fas fa-info-circle"></i>
+                            Бесплатная доставка при заказе от 5000 ₽
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-10 pt-10 border-t border-gray-200 dark:border-gray-700">
+                <h3 class="font-heading text-2xl mb-6 flex items-center gap-2">
+                    <i class="fas fa-fire"></i> Рекомендуем также
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+                        <div class="h-32 overflow-hidden">
+                            <img src="https://www.domsporta.com/upload/iblock/be0/3e12c99b-95ba-11ee-82ef-00155d02a007_d65f32b3-a0a0-11ee-82ef-00155d02a007.jpeg" alt="Перчатки для ММА" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-heading text-lg mb-2">Перчатки для ММА</h4>
+                            <div class="text-lg font-bold text-secondary mb-3">3 200 ₽</div>
+                            <button class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 bg-secondary text-white rounded-lg text-sm transition hover:bg-danger add-to-cart" data-id="5" data-name="Перчатки для ММА" data-price="3200">
+                                <i class="fas fa-cart-plus"></i> Добавить
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+                        <div class="h-32 overflow-hidden">
+                            <img src="https://avatars.mds.yandex.net/get-mpic/11462999/2a0000019abe6990713580833b003beebd6e/orig" alt="Протеин" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-heading text-lg mb-2">Спортивный протеин</h4>
+                            <div class="text-lg font-bold text-secondary mb-3">2 500 ₽</div>
+                            <button class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 bg-secondary text-white rounded-lg text-sm transition hover:bg-danger add-to-cart" data-id="6" data-name="Спортивный протеин" data-price="2500">
+                                <i class="fas fa-cart-plus"></i> Добавить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-primary text-white py-5 mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p class="mb-2 opacity-70 text-sm">&copy; 2023 BORCUKHA. Все права защищены.</p>
+                <p id="themeInfo" class="opacity-70 text-sm">Тема: <span id="currentTheme">Светлая</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItems = document.getElementById('cartItems');
+            const emptyCart = document.getElementById('emptyCart');
+            
+            if (cart.length === 0) {
+                emptyCart.style.display = 'block';
+                updateCartSummary(0);
+                return;
+            }
+            
+            emptyCart.style.display = 'none';
+            cartItems.innerHTML = '';
+            let subtotal = 0;
+            
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'grid grid-cols-1 md:grid-cols-5 gap-5 items-center py-5 border-b border-gray-200 dark:border-gray-700 last:border-b-0';
+                cartItem.innerHTML = `
+                    <div class="flex justify-center md:justify-start">
+                        <img src="images/${getProductImage(item.id)}" alt="${item.name}" class="w-20 h-20 object-cover rounded-lg">
+                    </div>
+                    <div class="text-center md:text-left">
+                        <h4 class="font-heading text-lg mb-1">${item.name}</h4>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm">Артикул: ${item.id}</p>
+                        <div class="text-lg font-bold text-secondary mt-2">${item.price.toLocaleString()} ₽</div>
+                    </div>
+                    <div class="flex items-center justify-center gap-2">
+                        <button class="w-8 h-8 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 rounded flex items-center justify-center transition hover:border-accent hover:text-accent" onclick="updateQuantity(${item.id}, -1)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span class="w-8 text-center">${item.quantity}</span>
+                        <button class="w-8 h-8 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 rounded flex items-center justify-center transition hover:border-accent hover:text-accent" onclick="updateQuantity(${item.id}, 1)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="text-xl font-bold text-center text-primary dark:text-white">
+                        ${(item.price * item.quantity).toLocaleString()} ₽
+                    </div>
+                    <button class="bg-transparent border-none text-danger text-lg cursor-pointer p-1 rounded transition hover:bg-danger/10 justify-self-center" onclick="removeFromCart(${item.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            updateCartSummary(subtotal);
+        }
+        
+        function getProductImage(productId) {
+            const images = {
+                1: 'boxing-gloves.jpg',
+                2: 'sports-bag.jpg',
+                3: 'training-mat.jpg',
+                4: 'punching-bag.jpg',
+                5: 'mma-gloves.jpg',
+                6: 'protein.jpg'
+            };
+            return images[productId] || 'boxing-gloves.jpg';
+        }
+        
+        function updateQuantity(productId, change) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            
+            if (itemIndex !== -1) {
+                cart[itemIndex].quantity += change;
+                
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+                
+                localStorage.setItem('cart', JSON.stringify(cart));
+                loadCart();
+                updateCartCount();
+            }
+        }
+        
+        function removeFromCart(productId) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCart();
+            updateCartCount();
+        }
+        
+        function updateCartSummary(subtotal) {
+            const shipping = subtotal > 5000 ? 0 : 500;
+            const discount = 0;
+            const total = subtotal + shipping - discount;
+            
+            document.getElementById('subtotal').textContent = subtotal.toLocaleString() + ' ₽';
+            document.getElementById('shipping').textContent = shipping.toLocaleString() + ' ₽';
+            document.getElementById('discount').textContent = discount.toLocaleString() + ' ₽';
+            document.getElementById('total').textContent = total.toLocaleString() + ' ₽';
+            
+            if (subtotal > 5000) {
+                document.getElementById('shipping').innerHTML = '<span class="text-success">Бесплатно</span>';
+            }
+        }
+        
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCart();
+            
+            document.getElementById('checkoutBtn').addEventListener('click', function() {
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                if (cart.length === 0) {
+                    alert('Корзина пуста!');
+                    return;
+                }
+                
+                const user = localStorage.getItem('currentUser');
+                if (!user) {
+                    alert('Для оформления заказа необходимо войти в систему!');
+                    window.location.href = 'login.html';
+                    return;
+                }
+                
+                alert('Заказ успешно оформлен! Спасибо за покупку!');
+                localStorage.removeItem('cart');
+                loadCart();
+                window.location.href = 'index.html';
+            });
+            
+            document.getElementById('applyPromo').addEventListener('click', function() {
+                const promoCode = document.getElementById('promoInput').value;
+                if (promoCode === 'BORCUHA10') {
+                    alert('Промокод применён! Скидка 10%');
+                } else {
+                    alert('Неверный промокод');
+                }
+            });
+            
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    const productName = this.getAttribute('data-name');
+                    const productPrice = parseInt(this.getAttribute('data-price'));
+                    
+                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    const existingItem = cart.find(item => item.id === productId);
+                    
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                    } else {
+                        cart.push({
+                            id: productId,
+                            name: productName,
+                            price: productPrice,
+                            quantity: 1
+                        });
+                    }
+                    
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    loadCart();
+                    alert(`${productName} добавлен в корзину!`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

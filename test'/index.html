@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BORCUKHA - Спортивный магазин</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://img.freepik.com/free-vector/sport-logo-branding-identity-corporate-vector-logo-design_460848-18672.jpg?semt=ais_hybrid&w=740&q=80">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2c3e50',
+                        secondary: '#e74c3c',
+                        accent: '#3498db',
+                        success: '#27ae60',
+                        warning: '#f39c12',
+                        danger: '#c0392b',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen flex flex-col transition-colors duration-300">
+    <header class="bg-primary text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <nav class="flex items-center justify-between py-5 gap-8">
+                <a href="index.html" class="flex items-center gap-3 text-white no-underline hover:opacity-90 transition">
+                    <div class="flex items-center">
+                        <img src="https://img.freepik.com/free-vector/sport-logo-branding-identity-corporate-vector-logo-design_460848-18672.jpg?semt=ais_hybrid&w=740&q=80" alt="BORCUKHA Logo" class="w-10 h-10 object-contain">
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading text-2xl font-bold leading-none">BORCUKHA</span>
+                        <span class="text-xs opacity-80">Спортивный магазин</span>
+                    </div>
+                </a>
+                <ul class="hidden lg:flex list-none gap-5 m-0 p-0">
+                    <li><a href="index.html" class="text-white no-underline px-4 py-2 rounded-lg transition hover:bg-white/10 font-medium">Главная</a></li>
+                    <li><a href="#products" class="text-white no-underline px-4 py-2 rounded-lg transition hover:bg-white/10 font-medium">Товары</a></li>
+                    <li><a href="#categories" class="text-white no-underline px-4 py-2 rounded-lg transition hover:bg-white/10 font-medium">Категории</a></li>
+                    <li><a href="#about" class="text-white no-underline px-4 py-2 rounded-lg transition hover:bg-white/10 font-medium">О нас</a></li>
+                    <li><a href="#contact" class="text-white no-underline px-4 py-2 rounded-lg transition hover:bg-white/10 font-medium">Контакты</a></li>
+                </ul>
+
+                <div class="flex items-center gap-4">
+                    <button id="themeToggle" class="relative w-14 h-7 bg-transparent border-none cursor-pointer p-0" aria-label="Сменить тему">
+                        <i class="fas fa-sun absolute top-1/2 -translate-y-1/2 left-2 text-sm text-white transition z-10"></i>
+                        <i class="fas fa-moon absolute top-1/2 -translate-y-1/2 right-2 text-sm text-white opacity-50 transition z-10"></i>
+                        <div class="absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full transition-all duration-300" id="themeToggleCircle"></div>
+                    </button>
+                    <a href="cart.html" class="relative text-white no-underline text-xl p-2 hover:opacity-80 transition">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cartCount" class="absolute -top-1 -right-1 bg-secondary text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </a>
+
+                    <div class="relative">
+                        <button id="profileBtn" class="flex items-center gap-2 bg-white/10 border-none text-white px-4 py-2 rounded-full cursor-pointer transition hover:bg-white/20">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-accent to-secondary flex items-center justify-center text-sm">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span id="userName" class="font-medium">Гость</span>
+                        </button>
+                        
+                        <div id="dropdownMenu" class="hidden absolute top-full right-0 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-2xl min-w-[250px] mt-2 z-50">
+                            <div class="p-5 border-b border-gray-200 dark:border-gray-700">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-accent to-secondary flex items-center justify-center text-xl text-white">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div>
+                                        <h4 id="dropdownName" class="text-gray-800 dark:text-gray-100 m-0">Гость</h4>
+                                        <p id="dropdownEmail" class="text-gray-500 dark:text-gray-400 text-sm m-0">Не авторизован</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="py-2">
+                                <a href="login.html" class="flex items-center gap-2 px-5 py-3 text-gray-800 dark:text-gray-100 no-underline transition hover:bg-gray-100 dark:hover:bg-gray-700">
+                                    <i class="fas fa-sign-in-alt"></i> Войти
+                                </a>
+                                <a href="register.html" class="flex items-center gap-2 px-5 py-3 text-gray-800 dark:text-gray-100 no-underline transition hover:bg-gray-100 dark:hover:bg-gray-700">
+                                    <i class="fas fa-user-plus"></i> Регистрация
+                                </a>
+                                <div class="h-px bg-gray-200 dark:bg-gray-700 my-2"></div>
+                                <a href="#" class="flex items-center gap-2 px-5 py-3 text-gray-800 dark:text-gray-100 no-underline transition hover:bg-gray-100 dark:hover:bg-gray-700" onclick="loginAs('client')">
+                                    <i class="fas fa-user"></i> Войти как Клиент
+                                </a>
+                                <a href="#" class="flex items-center gap-2 px-5 py-3 text-gray-800 dark:text-gray-100 no-underline transition hover:bg-gray-100 dark:hover:bg-gray-700" onclick="loginAs('assistant')">
+                                    <i class="fas fa-user-shield"></i> Помощник
+                                </a>
+                                <a href="#" class="flex items-center gap-2 px-5 py-3 text-gray-800 dark:text-gray-100 no-underline transition hover:bg-gray-100 dark:hover:bg-gray-700" onclick="loginAs('admin')">
+                                    <i class="fas fa-user-cog"></i> Администратор
+                                </a>
+                                <div class="h-px bg-gray-200 dark:bg-gray-700 my-2"></div>
+                                <a href="#" class="flex items-center gap-2 px-5 py-3 text-danger no-underline transition hover:bg-gray-100 dark:hover:bg-gray-700" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt"></i> Выйти
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="mobileMenuBtn" class="lg:hidden bg-transparent border-none text-white text-2xl cursor-pointer">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <div id="mobileMenu" class="hidden fixed inset-0 bg-primary z-[9999] p-5">
+        <div class="flex justify-end mb-8">
+            <button id="closeMenuBtn" class="bg-transparent border-none text-white text-2xl cursor-pointer">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="list-none p-0 m-0">
+            <li class="mb-4"><a href="index.html" class="text-white no-underline text-lg p-2 block rounded-lg hover:bg-white/10">Главная</a></li>
+            <li class="mb-4"><a href="#products" class="text-white no-underline text-lg p-2 block rounded-lg hover:bg-white/10">Товары</a></li>
+            <li class="mb-4"><a href="#categories" class="text-white no-underline text-lg p-2 block rounded-lg hover:bg-white/10">Категории</a></li>
+            <li class="mb-4"><a href="#about" class="text-white no-underline text-lg p-2 block rounded-lg hover:bg-white/10">О нас</a></li>
+            <li class="mb-4"><a href="#contact" class="text-white no-underline text-lg p-2 block rounded-lg hover:bg-white/10">Контакты</a></li>
+            <li class="mb-4"><a href="login.html" class="text-white no-underline text-lg p-2 block rounded-lg hover:bg-white/10">Войти</a></li>
+            <li class="mb-4"><a href="register.html" class="text-white no-underline text-lg p-2 block rounded-lg hover:bg-white/10">Регистрация</a></li>
+            <li class="mb-4"><a href="cart.html" class="text-white no-underline text-lg p-2 block rounded-lg hover:bg-white/10">Корзина</a></li>
+        </ul>
+    </div>
+
+    <section class="bg-gradient-to-br from-primary to-[#1a252f] text-white py-20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h1 class="font-heading text-5xl font-bold leading-tight mb-5">Сила. Выносливость. Победа.</h1>
+                    <p class="text-lg opacity-90 mb-8">Профессиональное спортивное оборудование и экипировка для настоящих чемпионов</p>
+                    <div class="flex gap-4 flex-wrap">
+                        <a href="#products" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-secondary text-white rounded-lg font-medium transition hover:bg-danger hover:-translate-y-0.5 hover:shadow-xl">
+                            <i class="fas fa-shopping-bag"></i> Смотреть товары
+                        </a>
+                        <a href="register.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent text-secondary border-2 border-secondary rounded-lg font-medium transition hover:bg-secondary hover:text-white">
+                            <i class="fas fa-user-plus"></i> Стать клиентом
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://orencsm.ru/upload/iblock/c04/13i8laewb3blixaw6wq7vlbj68o0985j/photo_2025_07_21_10_09_04.jpg" alt="Спортивный инвентарь" class="w-full h-96 object-cover rounded-lg shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="categories" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="font-heading text-4xl text-center mb-4 text-primary dark:text-white">Категории товаров</h2>
+            <p class="text-center text-gray-500 dark:text-gray-400 mb-12 text-lg">Всё для профессиональных тренировок</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700 transition hover:-translate-y-1 hover:shadow-2xl">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://img.freepik.com/premium-photo/mma-boxers-fight-bouts-without-rules-octagon-ring_967812-9303.jpg?semt=ais_hybrid&w=740&q=80" alt="Бокс и ММА" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-heading text-2xl mb-2">Бокс и ММА</h3>
+                        <p class="text-gray-500 dark:text-gray-400">Перчатки, шлемы, капы, бинты</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700 transition hover:-translate-y-1 hover:shadow-2xl">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://sports-tech.ru/upload/iblock/a1b/multistantsionnyy-funktsionalnyy-trenazher-poluprofessionalnyy-ultragym-ug-1314.jpeg" alt="Тренажёры" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-heading text-2xl mb-2">Тренажёры</h3>
+                        <p class="text-gray-500 dark:text-gray-400">Груши, макивары, тренажёры</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700 transition hover:-translate-y-1 hover:shadow-2xl">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://maxvolume.online/image/cache/catalog/category/firmennajaatributikakategorija-800x800.jpg" alt="Экипировка" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-heading text-2xl mb-2">Экипировка</h3>
+                        <p class="text-gray-500 dark:text-gray-400">Формы, сумки, аксессуары</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="py-20 bg-gray-50 dark:bg-gray-800/50">
+        <div class="container mx-auto px-4">
+            <h2 class="font-heading text-4xl text-center mb-4 text-primary dark:text-white">Популярные товары</h2>
+            <p class="text-center text-gray-500 dark:text-gray-400 mb-12 text-lg">Выбор профессионалов</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Товар 1 -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700 transition hover:-translate-y-1 hover:shadow-2xl">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://www.domsporta.com/upload/iblock/be0/3e12c99b-95ba-11ee-82ef-00155d02a007_d65f32b3-a0a0-11ee-82ef-00155d02a007.jpeg" alt="Боксёрские перчатки" class="w-full h-full object-cover">
+                        <span class="absolute top-2 left-2 bg-secondary text-white px-2 py-1 rounded text-xs font-bold">Хит продаж</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-heading text-xl mb-2">Боксёрские перчатки Pro Fight</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-4 leading-relaxed">Профессиональные перчатки из натуральной кожи, вес 12 oz</p>
+                        <div class="text-2xl font-bold text-secondary mb-4">4 500 ₽</div>
+                        <button class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-secondary text-white rounded-lg font-medium transition hover:bg-danger add-to-cart" data-id="1" data-name="Боксёрские перчатки Pro Fight" data-price="4500">
+                            <i class="fas fa-cart-plus"></i> В корзину
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700 transition hover:-translate-y-1 hover:shadow-2xl">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://avatars.mds.yandex.net/get-mpic/3907807/img_id8132577516547179517.jpeg/orig" alt="Спортивная сумка" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-heading text-xl mb-2">Спортивная сумка Champion</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-4 leading-relaxed">Вместительная сумка с отделениями для экипировки</p>
+                        <div class="text-2xl font-bold text-secondary mb-4">2 800 ₽</div>
+                        <button class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-secondary text-white rounded-lg font-medium transition hover:bg-danger add-to-cart" data-id="2" data-name="Спортивная сумка Champion" data-price="2800">
+                            <i class="fas fa-cart-plus"></i> В корзину
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Товар 3 -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700 transition hover:-translate-y-1 hover:shadow-2xl">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://avatars.mds.yandex.net/get-mpic/5235242/img_id5705887990611141932.jpeg/orig" alt="Тренировочный мат" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-heading text-xl mb-2">Тренировочный мат SafeGym</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-4 leading-relaxed">Защитный мат 2x1 м с противоскользящим покрытием</p>
+                        <div class="text-2xl font-bold text-secondary mb-4">8 900 ₽</div>
+                        <button class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-secondary text-white rounded-lg font-medium transition hover:bg-danger add-to-cart" data-id="3" data-name="Тренировочный мат SafeGym" data-price="8900">
+                            <i class="fas fa-cart-plus"></i> В корзину
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700 transition hover:-translate-y-1 hover:shadow-2xl">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://p.turbosquid.com/ts-thumb/fF/fsgFi6/97Ujtd75/punchingbagwithboxerriggedmb3dmodel008/jpg/1531314954/1920x1080/fit_q87/df89e4fb2412dc1087f7597c09511d5894797ead/punchingbagwithboxerriggedmb3dmodel008.jpg" alt="Боксёрская груша" class="w-full h-full object-cover">
+                        <span class="absolute top-2 left-2 bg-secondary text-white px-2 py-1 rounded text-xs font-bold">Новинка</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-heading text-xl mb-2">Боксёрская груша HeavyBag</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-4 leading-relaxed">Напольная груша 120 см, вес 50 кг, с креплением</p>
+                        <div class="text-2xl font-bold text-secondary mb-4">12 500 ₽</div>
+                        <button class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-secondary text-white rounded-lg font-medium transition hover:bg-danger add-to-cart" data-id="4" data-name="Боксёрская груша HeavyBag" data-price="12500">
+                            <i class="fas fa-cart-plus"></i> В корзину
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="userSection" class="py-10 hidden">
+        <div class="container mx-auto px-4">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+                <div class="flex justify-between items-center p-5 bg-primary text-white">
+                    <h3 class="flex items-center gap-2 m-0 font-heading">
+                        <i class="fas fa-user-circle"></i> Текущий профиль
+                    </h3>
+                    <button class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-transparent text-white border-2 border-white/30 rounded-lg text-sm transition hover:bg-white/10" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Выйти
+                    </button>
+                </div>
+                <div class="p-8">
+                    <div class="flex justify-between items-center py-4 border-b border-gray-200 dark:border-gray-700">
+                        <strong>Имя:</strong> <span id="currentUserName">Гость</span>
+                    </div>
+                    <div class="flex justify-between items-center py-4 border-b border-gray-200 dark:border-gray-700">
+                        <strong>Роль:</strong> <span id="currentUserRole">Не авторизован</span>
+                    </div>
+                    <div class="flex justify-between items-center py-4 border-b border-gray-200 dark:border-gray-700">
+                        <strong>Email:</strong> <span id="currentUserEmail">-</span>
+                    </div>
+                    <div class="flex justify-between items-center py-4">
+                        <strong>Статус:</strong> 
+                        <span id="currentUserStatus" class="flex items-center gap-2 text-success font-medium">
+                            <i class="fas fa-circle text-xs"></i> Не активен
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-primary text-white py-16 mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+                <div>
+                    <div class="flex items-center gap-4 mb-5">
+                        <img src="images/logo.png" alt="BORCUKHA Logo" class="w-12 h-12 object-contain">
+                        <div>
+                            <h3 class="font-heading text-2xl m-0">BORCUKHA</h3>
+                            <p class="text-sm opacity-80 m-0">Спортивный магазин</p>
+                        </div>
+                    </div>
+                    <p class="opacity-80 mb-6 leading-relaxed">
+                        Профессиональное оборудование и экипировка для единоборств и силовых тренировок.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-white text-xl opacity-80 transition hover:opacity-100 hover:-translate-y-1"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="text-white text-xl opacity-80 transition hover:opacity-100 hover:-translate-y-1"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="text-white text-xl opacity-80 transition hover:opacity-100 hover:-translate-y-1"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-heading text-xl mb-6">Контакты</h4>
+                    <div class="space-y-4">
+                        <p class="flex items-center gap-2 opacity-80">
+                            <i class="fas fa-map-marker-alt"></i> Москва, ул. Спортивная, 15
+                        </p>
+                        <p class="flex items-center gap-2 opacity-80">
+                            <i class="fas fa-phone"></i> +7 (999) 123-45-67
+                        </p>
+                        <p class="flex items-center gap-2 opacity-80">
+                            <i class="fas fa-envelope"></i> info@borcukha.ru
+                        </p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-heading text-xl mb-6">Часы работы</h4>
+                    <ul class="list-none p-0 m-0 space-y-2">
+                        <li class="opacity-80">Пн-Пт: 9:00 - 21:00</li>
+                        <li class="opacity-80">Сб: 10:00 - 20:00</li>
+                        <li class="opacity-80">Вс: 10:00 - 18:00</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-heading text-xl mb-6">Быстрые ссылки</h4>
+                    <ul class="list-none p-0 m-0 space-y-3">
+                        <li><a href="index.html" class="text-white no-underline opacity-80 transition hover:opacity-100 hover:pl-1">Главная</a></li>
+                        <li><a href="#products" class="text-white no-underline opacity-80 transition hover:opacity-100 hover:pl-1">Товары</a></li>
+                        <li><a href="login.html" class="text-white no-underline opacity-80 transition hover:opacity-100 hover:pl-1">Войти</a></li>
+                        <li><a href="register.html" class="text-white no-underline opacity-80 transition hover:opacity-100 hover:pl-1">Регистрация</a></li>
+                        <li><a href="cart.html" class="text-white no-underline opacity-80 transition hover:opacity-100 hover:pl-1">Корзина</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center pt-8 border-t border-white/10">
+                <p class="mb-2 opacity-70 text-sm">&copy; 2023 BORCUKHA. Все права защищены.</p>
+                <p id="themeInfo" class="mt-4 opacity-70 text-sm">Тема: <span id="currentTheme">Светлая</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/app.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            const updateThemeInfo = () => {
+                const currentTheme = localStorage.getItem('theme') || 'light';
+                const themeText = currentTheme === 'light' ? 'Светлая' : 'Тёмная';
+                const themeInfoElement = document.getElementById('themeInfo');
+                
+                if (themeInfoElement) {
+                    const themeSpan = themeInfoElement.querySelector('#currentTheme');
+                    if (themeSpan) {
+                        themeSpan.textContent = themeText;
+                    }
+                }
+            };
+            
+            updateThemeInfo();
+            
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    setTimeout(updateThemeInfo, 100);
+                });
+            }
+            const user = localStorage.getItem('currentUser');
+            const userSection = document.getElementById('userSection');
+            
+            if (user && userSection) {
+                userSection.classList.remove('hidden');
+            } else if (userSection) {
+                userSection.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
